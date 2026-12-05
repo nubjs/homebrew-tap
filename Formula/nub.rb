@@ -1,28 +1,28 @@
 class Nub < Formula
   desc "Fast TypeScript runtime and package manager that augments Node"
   homepage "https://github.com/nubjs/nub"
-  version "0.11.3"
+  version "0.11.4"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/nubjs/nub/releases/download/v0.11.3/nub-darwin-arm64.tar.gz"
-      sha256 "fa1c0abe75b250bda4a48abb280fba61b0b14f6ef8887dc43c8b3ed9597554ba"
+      url "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-darwin-arm64.tar.gz"
+      sha256 "759c110a620583c6146ab4e04debabe0c9bde44a2e0a510a834389465f71a1e6"
     end
     on_intel do
-      url "https://github.com/nubjs/nub/releases/download/v0.11.3/nub-darwin-x64.tar.gz"
-      sha256 "99a6f20d27aa6644d76ed953932c10954de76ad6c4f963e896690c02a48d848e"
+      url "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-darwin-x64.tar.gz"
+      sha256 "1411126dd11f31ac506015d11f030355c93b03923a90ebc978b08a5bc581945e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/nubjs/nub/releases/download/v0.11.3/nub-linux-arm64.tar.gz"
-      sha256 "92b38a35840e24367ddd535ad880a50e9f080307173bc3692d44d97030ffd6fd"
+      url "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-arm64.tar.gz"
+      sha256 "12e61998e62a8b3594478daa6c0de791bf4027d8dda9400558a612834533bf4c"
     end
     on_intel do
-      url "https://github.com/nubjs/nub/releases/download/v0.11.3/nub-linux-x64.tar.gz"
-      sha256 "3430879ce61091d9a017df1f6e24596a7d3539756039e6b2154364380c526fb8"
+      url "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-x64.tar.gz"
+      sha256 "7a19953c7631db702fc18cadd36678a1aa426f192e8a4e5a5a03777f65faf373"
     end
   end
 
