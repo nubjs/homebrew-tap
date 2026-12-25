@@ -1,28 +1,28 @@
 class Nub < Formula
   desc "Fast TypeScript runtime and package manager that augments Node"
   homepage "https://github.com/nubjs/nub"
-  version "0.11.8"
+  version "0.11.9"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/nubjs/nub/releases/download/v0.11.8/nub-darwin-arm64.tar.gz"
-      sha256 "e7cad57643e48eeef090f561b43c3c886f9e24cd311c8bbe2db39c24c6062eb0"
+      url "https://github.com/nubjs/nub/releases/download/v0.11.9/nub-darwin-arm64.tar.gz"
+      sha256 "b4fdeaee33e535ed475f2e219cdd50379bc5bd2acbb0f768aca92fb1744ca118"
     end
     on_intel do
-      url "https://github.com/nubjs/nub/releases/download/v0.11.8/nub-darwin-x64.tar.gz"
-      sha256 "156923ddfc07665ad4b5600773c219a57caacee954df9bd254194afc7c95867b"
+      url "https://github.com/nubjs/nub/releases/download/v0.11.9/nub-darwin-x64.tar.gz"
+      sha256 "e074dd5d184b86ea6dae1405145093be39e6ba565fc637cbfbaa896a55cb251e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/nubjs/nub/releases/download/v0.11.8/nub-linux-arm64.tar.gz"
-      sha256 "03702260b8eb2f99bf651c7fda3e079900328aa3ca442ede2145ab7c299866ce"
+      url "https://github.com/nubjs/nub/releases/download/v0.11.9/nub-linux-arm64.tar.gz"
+      sha256 "435d8b9ee555e6486456239ed4f12f0f328353e8b5596ea0b30b924764d14ea1"
     end
     on_intel do
-      url "https://github.com/nubjs/nub/releases/download/v0.11.8/nub-linux-x64.tar.gz"
-      sha256 "4ae5eac4c384e63738f97388061fb84064aff60ead80833e285a5fd7cfade557"
+      url "https://github.com/nubjs/nub/releases/download/v0.11.9/nub-linux-x64.tar.gz"
+      sha256 "51135080167c0bff85b155d97051cf6e1c60882401d24bbfb20f323c28824dfa"
     end
   end
 
@@ -31,8 +31,8 @@ class Nub < Formula
     # vendored polyfills + native addon) and JIT-extracts it to ~/.cache/nub on
     # first run, so there is no sidecar to keep beside the binary. The archive ships
     # bin/ (one real binary, bin/nub) PLUS a vestigial empty runtime/ that exists
-    # only to satisfy the sidecar-era `nub upgrade` (see release.yml). Two top-level
-    # entries means Homebrew does NOT flatten a lone directory, so reference the
+    # only to satisfy the sidecar-era `nub upgrade` (see release.yml). Several top-level
+    # entries mean Homebrew does NOT flatten a lone directory, so reference the
     # binary by its bin/ path explicitly — install it straight onto PATH, no libexec,
     # and ignore runtime/.
     bin.install "bin/nub"
@@ -53,6 +53,7 @@ class Nub < Formula
     # PATH. Globbed, so this still installs from a pre-template archive: this
     # branch stages it at bin/nub-launcher-<platform> (release.yml), main does not.
     bin.install Dir["bin/nub-launcher-*"]
+    prefix.install Dir["share/licenses/nub/*"]
   end
 
   test do
@@ -60,7 +61,7 @@ class Nub < Formula
     # The alias must EXIST and DISPATCH. `nubx --help` prints the exec grammar,
     # which plain `nub` never does — so this fails both if bin/nubx is missing and
     # if it somehow resolves back to the top-level CLI.
-    assert_match "Usage: nub nubx", shell_output("#{bin}/nubx --help")
+    assert_match "Usage: nubx ", shell_output("#{bin}/nubx --help")
     # Same for `nubr`: its `--version` is the bare version, where `nub` prints
     # `v<version>`, so exact equality proves the alias dispatched. `--version` is
     # answered by the binary itself and never reaches Node, which matters below.
